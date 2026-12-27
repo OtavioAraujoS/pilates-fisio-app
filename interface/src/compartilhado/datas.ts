@@ -13,3 +13,6 @@ export function calcularIdade(nascimento: string, dataAtual = dataDeHoje()) {
   const aindaNaoFezAniversario = mesEDiaAtual < aniversario;
   return anoAtual - anoNascimento - (aindaNaoFezAniversario ? 1 : 0);
 }
+
+export const formatarData = (data: string) =>
+  data.split("-").reverse().join("/");

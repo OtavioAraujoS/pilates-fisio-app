@@ -42,26 +42,33 @@ export function TelaFichaCliente() {
       >
         <button disabled={salvando}>{salvando ? "Salvando…" : "Salvar"}</button>
         {cliente && (
-          <Link
-            className="botao botao-claro"
-            to={`/clientes/${cliente.id}/treinos`}
-          >
-            Treinos do mês
-          </Link>
-        )}
-        {cliente && (
-          <button
-            type="button"
-            className="botao-texto"
-            disabled={salvando}
-            onClick={() =>
-              salvar(() =>
-                atualizarCliente(cliente.id, { ativo: !cliente.ativo }),
-              )
-            }
-          >
-            {cliente.ativo ? "Inativar cliente" : "Reativar cliente"}
-          </button>
+          <>
+            {" "}
+            <Link
+              className="botao botao-claro"
+              to={`/clientes/${cliente.id}/treinos`}
+            >
+              Treinos do mês
+            </Link>{" "}
+            <Link
+              className="botao botao-claro"
+              to={`/clientes/${cliente.id}/frequencia`}
+            >
+              Frequência
+            </Link>
+            <button
+              type="button"
+              className="botao-texto"
+              disabled={salvando}
+              onClick={() =>
+                salvar(() =>
+                  atualizarCliente(cliente.id, { ativo: !cliente.ativo }),
+                )
+              }
+            >
+              {cliente.ativo ? "Inativar cliente" : "Reativar cliente"}
+            </button>
+          </>
         )}
       </FormularioCliente>
     </EstruturaDaFicha>

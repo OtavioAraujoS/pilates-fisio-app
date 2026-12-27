@@ -24,7 +24,7 @@ export const test = testeBase.extend<{ conta: Conta }>({
 
     await usarConta(conta);
 
-    for (const tabela of ["treinos", "clientes", "exercicios"]) {
+    for (const tabela of ["sessoes", "treinos", "clientes", "exercicios"]) {
       await supabaseAdmin
         .from(tabela)
         .delete()

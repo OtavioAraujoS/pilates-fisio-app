@@ -1,0 +1,21 @@
+.botoes-lado-a-lado {
+  display: flex;
+  gap: 12px;
+}
+section h2 {
+  margin: 32px 0 0;
+  font-size: 1.125rem;
+}
+.linha-do-historico {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  border-bottom: 1px solid var(--verde-claro);
+}
+.presenca {
+  color: var(--verde);
+}
+.falta {
+  color: #a3200d;
+}

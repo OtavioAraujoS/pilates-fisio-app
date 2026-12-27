@@ -7,6 +7,7 @@ import "@/estilos/formularios.css";
 import "@/estilos/botoes.css";
 import "@/estilos/abertura.css";
 import "@/estilos/listas.css";
+import "@/estilos/frequencia.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
