@@ -25,6 +25,7 @@ export const test = testeBase.extend<{ conta: Conta }>({
     await usarConta(conta);
 
     for (const tabela of [
+      "reavaliacoes",
       "pagamentos",
       "sessoes",
       "treinos",

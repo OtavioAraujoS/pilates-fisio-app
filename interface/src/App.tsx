@@ -10,6 +10,8 @@ import { TelaListaExercicios } from "@/exercicios/TelaListaExercicios";
 import { TelaFrequencia } from "@/frequencia/TelaFrequencia";
 import { TelaInicio } from "@/inicio/TelaInicio";
 import { TelaPagamentos } from "@/pagamentos/TelaPagamentos";
+import { TelaFichaReavaliacao } from "@/reavaliacoes/TelaFichaReavaliacao";
+import { TelaListaReavaliacoes } from "@/reavaliacoes/TelaListaReavaliacoes";
 import { TelaEditarItem } from "@/treinos/TelaEditarItem";
 import { TelaNovoItem } from "@/treinos/TelaNovoItem";
 import { TelaTreinoDoMes } from "@/treinos/TelaTreinoDoMes";
@@ -54,6 +56,18 @@ export function App() {
       <Route
         path="/clientes/:clienteId/pagamentos"
         element={<TelaPagamentos />}
+      />
+      <Route
+        path="/clientes/:clienteId/reavaliacoes"
+        element={<TelaListaReavaliacoes />}
+      />
+      <Route
+        path="/clientes/:clienteId/reavaliacoes/nova"
+        element={<TelaFichaReavaliacao />}
+      />
+      <Route
+        path="/clientes/:clienteId/reavaliacoes/:reavaliacaoId"
+        element={<TelaFichaReavaliacao />}
       />
       <Route path="/exercicios" element={<TelaListaExercicios />} />
       <Route path="/exercicios/novo" element={<TelaFichaExercicio />} />

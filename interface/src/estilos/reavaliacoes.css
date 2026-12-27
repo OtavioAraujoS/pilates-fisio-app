@@ -1,0 +1,21 @@
+form section {
+  display: grid;
+  gap: 16px;
+}
+form section h2 {
+  margin-top: 16px;
+}
+.resumo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--verde-claro);
+}
+.resumo dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}

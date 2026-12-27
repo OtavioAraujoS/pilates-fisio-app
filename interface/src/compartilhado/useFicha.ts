@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ErroExplicado } from "@/compartilhado/ErroExplicado";
 
 export function useFicha<Registro>(
   id: string | undefined,
@@ -29,8 +30,12 @@ export function useFicha<Registro>(
     try {
       await gravacao();
       aoSalvar();
-    } catch {
-      setErro("Não foi possível salvar. Verifique os dados e a conexão.");
+    } catch (falha) {
+      setErro(
+        falha instanceof ErroExplicado
+          ? falha.message
+          : "Não foi possível salvar. Verifique os dados e a conexão.",
+      );
     } finally {
       setSalvando(false);
     }
