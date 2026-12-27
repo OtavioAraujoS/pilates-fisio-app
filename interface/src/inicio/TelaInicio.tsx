@@ -1,5 +1,7 @@
 import { Link } from "react-router";
 import { sairSomenteDesteAparelho } from "@/autenticacao/servicoAutenticacao";
+import { BotaoBackup } from "@/backup/BotaoBackup";
+import { BotaoImportarBackup } from "@/backup/BotaoImportarBackup";
 
 export function TelaInicio() {
   return (
@@ -16,6 +18,8 @@ export function TelaInicio() {
       <Link className="botao botao-claro" to="/exercicios">
         Exercícios
       </Link>
+      <BotaoBackup />
+      <BotaoImportarBackup />
       <button className="botao-texto" onClick={sairSomenteDesteAparelho}>
         Sair
       </button>
