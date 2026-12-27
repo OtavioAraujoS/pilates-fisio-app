@@ -23,6 +23,7 @@ export function TelaEvolucao() {
         <>
           <GraficoEvolucao fichas={dados.fichas} />
           <ResumoDasFichas fichas={dados.fichas} />
+          <button onClick={() => window.print()}>Gerar PDF</button>
         </>
       )}
     </EstruturaDaFicha>

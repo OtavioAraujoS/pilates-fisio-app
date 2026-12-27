@@ -64,4 +64,17 @@ test("gráfico e itens de cada ficha", async ({ page, conta }) => {
   await expect(page.locator("dl").last()).toContainText(
     "Melhora geralNão informado",
   );
+
+  const gerarPdf = page.getByRole("button", { name: "Gerar PDF" });
+  await page.evaluate(() => {
+    window.print = () => document.body.setAttribute("data-imprimiu", "sim");
+  });
+  await gerarPdf.click();
+  await expect(page.locator("body")).toHaveAttribute("data-imprimiu", "sim");
+
+  await page.emulateMedia({ media: "print" });
+  await expect(gerarPdf).toBeHidden();
+  await expect(page.getByRole("button", { name: "Voltar" })).toBeHidden();
+  await expect(page.getByText("Evolução – Ana Fictícia")).toBeVisible();
+  await expect(page.locator("svg")).toBeVisible();
 });

@@ -11,6 +11,7 @@ import "@/estilos/frequencia.css";
 import "@/estilos/pagamentos.css";
 import "@/estilos/reavaliacoes.css";
 import "@/estilos/evolucao.css";
+import "@/estilos/impressao.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -1,0 +1,27 @@
+@media print {
+  :root {
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #root {
+    max-width: none;
+  }
+  main {
+    padding: 16px 0 0;
+  }
+  header {
+    padding: 0 0 8px;
+  }
+  button {
+    display: none !important;
+  }
+  .grafico svg {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .grafico,
+  .resumo-da-ficha {
+    break-inside: avoid;
+  }
+}
