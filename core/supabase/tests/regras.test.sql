@@ -13,7 +13,6 @@ insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@teste.local'),
   ('00000000-0000-0000-0000-00000000000b', 'b@teste.local');
 
--- Conta A
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-00000000000a", "role": "authenticated"}';
 
@@ -62,7 +61,6 @@ select results_eq(
   $$values (null::int, 1), (8, 2)$$,
   'ficha calcula "antes era" e sessões realizadas');
 
--- Conta B
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-00000000000b", "role": "authenticated"}';
 
 select is_empty('select 1 from clientes', 'B não vê clientes de A');
@@ -84,7 +82,6 @@ select throws_ok(
     values ('10000000-0000-0000-0000-000000000000', '2026-12-03', 'pilates', true)$$,
   '23503', null, 'B não liga sessão ao cliente de A');
 
--- Sem login
 set local role anon;
 set local request.jwt.claims = '{"role": "anon"}';
 select throws_ok('select 1 from clientes', '42501', null, 'anônimo não lê clientes');

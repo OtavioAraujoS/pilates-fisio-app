@@ -5,7 +5,7 @@ create table reavaliacoes (
   data date not null,
   fisioterapeuta text not null,
   dor_local text,
-  dor_intensidade smallint not null check (dor_intensidade between 0 and 10), -- 0 = sem dor
+  dor_intensidade smallint not null check (dor_intensidade between 0 and 10),
   dor_melhora text check (dor_melhora in ('sim', 'pouco', 'nao', 'piorou')),
   postura text check (postura in ('melhorou_bastante', 'melhorou_pouco', 'igual', 'piorou')),
   postura_melhorou text,
@@ -35,10 +35,10 @@ grant select, insert, update, delete on reavaliacoes to authenticated;
 -- security_invoker: sem isso a view ignoraria o RLS das tabelas.
 create view fichas_reavaliacao with (security_invoker = true) as
 select
-  r.*,
-  lag(r.dor_intensidade) over (partition by r.cliente_id order by r.data) as dor_antes,
-  (select count(*) from sessoes s
-    where s.cliente_id = r.cliente_id and s.presente and s.data <= r.data) as sessoes_realizadas
-from reavaliacoes r;
+  reavaliacoes.*,
+  lag(reavaliacoes.dor_intensidade) over (partition by reavaliacoes.cliente_id order by reavaliacoes.data) as dor_antes,
+  (select count(*) from sessoes
+    where sessoes.cliente_id = reavaliacoes.cliente_id and sessoes.presente and sessoes.data <= reavaliacoes.data) as sessoes_realizadas
+from reavaliacoes;
 revoke all on fichas_reavaliacao from anon, authenticated;
 grant select on fichas_reavaliacao to authenticated;
