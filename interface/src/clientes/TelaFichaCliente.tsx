@@ -1,50 +1,26 @@
-import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router";
-import { FormularioCliente } from "./FormularioCliente";
+import { Link, useLocation, useParams } from "react-router";
+import { EstruturaDaFicha } from "@/compartilhado/EstruturaDaFicha";
+import { useFicha } from "@/compartilhado/useFicha";
+import { useVoltar } from "@/compartilhado/useVoltar";
+import { FormularioCliente } from "@/clientes/FormularioCliente";
 import {
   atualizarCliente,
   buscarCliente,
   cadastrarCliente,
-  type Cliente,
   type NovoCliente,
-} from "./repositorioClientes";
+} from "@/clientes/repositorioClientes";
 
 export function TelaFichaCliente() {
   const { id } = useParams();
-  const navegar = useNavigate();
-  const localizacao = useLocation();
-  const abriuDiretoPeloEndereco = localizacao.key === "default";
-  const voltar = () => (abriuDiretoPeloEndereco ? navegar("/") : navegar(-1));
-  const [cliente, setCliente] = useState<Cliente>();
-  const [erro, setErro] = useState("");
-  const [salvando, setSalvando] = useState(false);
-
-  useEffect(() => {
-    if (!id) return;
-    buscarCliente(id).then(
-      (encontrado) =>
-        encontrado
-          ? setCliente(encontrado)
-          : setErro("Cliente não encontrado."),
-      () =>
-        setErro(
-          "Não foi possível carregar. Verifique a conexão e abra a tela de novo.",
-        ),
-    );
-  }, [id]);
-
-  async function salvar(gravacao: () => Promise<void>) {
-    setErro("");
-    setSalvando(true);
-    try {
-      await gravacao();
-      voltar();
-    } catch {
-      setErro("Não foi possível salvar. Verifique os dados e a conexão.");
-    } finally {
-      setSalvando(false);
-    }
-  }
+  const areaDeOrigem: string | undefined = useLocation().state?.area;
+  const voltar = useVoltar();
+  const {
+    registro: cliente,
+    erro,
+    setErro,
+    salvando,
+    salvar,
+  } = useFicha(id, buscarCliente, voltar);
 
   function enviarFormulario(dados: NovoCliente) {
     if (!dados.nome || !dados.contato)
@@ -52,51 +28,42 @@ export function TelaFichaCliente() {
     salvar(() => (id ? atualizarCliente(id, dados) : cadastrarCliente(dados)));
   }
 
-  const mensagemDeErro = erro && (
-    <p className="erro" role="alert">
-      {erro}
-    </p>
-  );
-  const formularioDisponivel = !id || cliente;
-
   return (
-    <>
-      <header>
-        <button aria-label="Voltar" onClick={voltar}>
-          ‹
-        </button>
-        <h1>{id ? (cliente?.nome ?? "Cliente") : "Novo cliente"}</h1>
-      </header>
-      <main>
-        {!formularioDisponivel &&
-          (mensagemDeErro || <p className="aviso">Carregando…</p>)}
-        {formularioDisponivel && (
-          <FormularioCliente
-            clienteInicial={cliente}
-            areaInicial={localizacao.state?.area}
-            aoEnviar={enviarFormulario}
+    <EstruturaDaFicha
+      titulo={id ? (cliente?.nome ?? "Cliente") : "Novo cliente"}
+      carregado={!id || Boolean(cliente)}
+      erro={erro}
+      aoVoltar={voltar}
+    >
+      <FormularioCliente
+        clienteInicial={cliente}
+        areaInicial={areaDeOrigem}
+        aoEnviar={enviarFormulario}
+      >
+        <button disabled={salvando}>{salvando ? "Salvando…" : "Salvar"}</button>
+        {cliente && (
+          <Link
+            className="botao botao-claro"
+            to={`/clientes/${cliente.id}/treinos`}
           >
-            {mensagemDeErro}
-            <button disabled={salvando}>
-              {salvando ? "Salvando…" : "Salvar"}
-            </button>
-            {cliente && (
-              <button
-                type="button"
-                className="botao-texto"
-                disabled={salvando}
-                onClick={() =>
-                  salvar(() =>
-                    atualizarCliente(cliente.id, { ativo: !cliente.ativo }),
-                  )
-                }
-              >
-                {cliente.ativo ? "Inativar cliente" : "Reativar cliente"}
-              </button>
-            )}
-          </FormularioCliente>
+            Treinos do mês
+          </Link>
         )}
-      </main>
-    </>
+        {cliente && (
+          <button
+            type="button"
+            className="botao-texto"
+            disabled={salvando}
+            onClick={() =>
+              salvar(() =>
+                atualizarCliente(cliente.id, { ativo: !cliente.ativo }),
+              )
+            }
+          >
+            {cliente.ativo ? "Inativar cliente" : "Reativar cliente"}
+          </button>
+        )}
+      </FormularioCliente>
+    </EstruturaDaFicha>
   );
 }

@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { sairSomenteDesteAparelho } from "../autenticacao/servicoAutenticacao";
+import { sairSomenteDesteAparelho } from "@/autenticacao/servicoAutenticacao";
 
 export function TelaInicio() {
   return (
@@ -12,6 +12,9 @@ export function TelaInicio() {
       </Link>
       <Link className="botao botao-claro" to="/fisioterapia">
         Fisioterapia
+      </Link>
+      <Link className="botao botao-claro" to="/exercicios">
+        Exercícios
       </Link>
       <button className="botao-texto" onClick={sairSomenteDesteAparelho}>
         Sair

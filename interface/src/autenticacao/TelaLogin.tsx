@@ -1,5 +1,8 @@
 import { useState, type SubmitEvent } from "react";
-import { entrar, type ResultadoDoLogin } from "./servicoAutenticacao";
+import {
+  entrar,
+  type ResultadoDoLogin,
+} from "@/autenticacao/servicoAutenticacao";
 
 const MENSAGEM_POR_RESULTADO: Record<ResultadoDoLogin, string> = {
   sucesso: "",

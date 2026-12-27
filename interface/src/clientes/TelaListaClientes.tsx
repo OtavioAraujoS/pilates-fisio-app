@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { nomeCorrespondeABusca, obterIniciais } from "./nomeDoCliente";
-import { listarClientes, type Area, type Cliente } from "./repositorioClientes";
+import { correspondeABusca } from "@/compartilhado/busca";
+import { obterIniciais } from "@/clientes/obterIniciais";
+import {
+  listarClientes,
+  type Area,
+  type Cliente,
+} from "@/clientes/repositorioClientes";
 
 export function TelaListaClientes({ area }: { area: Area }) {
   const [clientes, setClientes] = useState<Cliente[]>();
@@ -16,7 +21,7 @@ export function TelaListaClientes({ area }: { area: Area }) {
   const clientesFiltrados = clientes?.filter(
     (cliente) =>
       cliente.ativo !== mostrarInativos &&
-      nomeCorrespondeABusca(cliente.nome, busca),
+      correspondeABusca(cliente.nome, busca),
   );
 
   return (

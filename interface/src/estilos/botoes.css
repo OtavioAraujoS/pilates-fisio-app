@@ -1,0 +1,28 @@
+main button,
+.botao {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--verde);
+  color: #fff;
+  font:
+    600 1rem system-ui,
+    sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+main .botao-claro {
+  background: var(--verde-claro);
+  color: var(--texto);
+}
+main .botao-texto {
+  background: none;
+  color: var(--verde);
+}
+button:disabled {
+  opacity: 0.6;
+}

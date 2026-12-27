@@ -1,6 +1,6 @@
 import type { ReactNode, SubmitEvent } from "react";
-import { calcularIdade, dataDeHoje } from "../compartilhado/datas";
-import type { Cliente, NovoCliente } from "./repositorioClientes";
+import { calcularIdade, dataDeHoje } from "@/compartilhado/datas";
+import type { Cliente, NovoCliente } from "@/clientes/repositorioClientes";
 
 type PropriedadesDoFormulario = {
   clienteInicial?: Cliente;

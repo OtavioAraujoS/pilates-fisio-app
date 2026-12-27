@@ -1,53 +1,19 @@
-import { randomUUID } from "node:crypto";
-import { expect, test } from "@playwright/test";
-import { createClient } from "@supabase/supabase-js";
-import { calcularIdade } from "../src/compartilhado/datas";
-
-const supabaseAdmin = createClient(
-  process.env.SUPABASE_LOCAL_URL!,
-  process.env.SUPABASE_LOCAL_CHAVE_SECRETA!,
-  {
-    auth: { persistSession: false },
-  },
-);
-const contaDeTeste = {
-  email: `${randomUUID()}@teste.local`,
-  password: randomUUID(),
-};
-let idDoUsuario = "";
-
-test.beforeAll(async () => {
-  const { data, error } = await supabaseAdmin.auth.admin.createUser({
-    ...contaDeTeste,
-    email_confirm: true,
-  });
-  if (error) throw error;
-  idDoUsuario = data.user.id;
-});
-
-test.afterAll(async () => {
-  await supabaseAdmin
-    .from("clientes")
-    .delete()
-    .eq("profissional_id", idDoUsuario);
-  await supabaseAdmin.auth.admin.deleteUser(idDoUsuario);
-});
+import { expect } from "@playwright/test";
+import { calcularIdade } from "@/compartilhado/datas";
+import { preencherLogin, test } from "@testes/contaDeTeste";
 
 test("idade muda só no aniversário", () => {
   expect(calcularIdade("1960-12-27", "2026-12-26")).toBe(65);
   expect(calcularIdade("1960-12-27", "2026-12-27")).toBe(66);
 });
 
-test("login, cadastro, busca, edição e inativação", async ({ page }) => {
+test("login, cadastro, busca, edição e inativação", async ({ page, conta }) => {
   await page.goto("/pilates");
-  await page.getByLabel("E-mail").fill(contaDeTeste.email);
-  await page.getByLabel("Senha").fill("senha-errada");
-  await page.getByRole("button", { name: "Entrar" }).click();
+  await preencherLogin(page, conta.email, "senha-errada");
   await expect(page.getByRole("alert")).toHaveText(
     "E-mail ou senha incorretos.",
   );
-  await page.getByLabel("Senha").fill(contaDeTeste.password);
-  await page.getByRole("button", { name: "Entrar" }).click();
+  await preencherLogin(page, conta.email, conta.password);
 
   await expect(page.getByText("Nenhum cliente encontrado.")).toBeVisible();
   await page.getByRole("link", { name: "Adicionar cliente" }).click();

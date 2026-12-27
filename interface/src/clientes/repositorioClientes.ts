@@ -1,5 +1,5 @@
-import type { Database } from "../compartilhado/banco.types";
-import { supabase } from "../compartilhado/supabase";
+import type { Database } from "@/compartilhado/banco.types";
+import { supabase } from "@/compartilhado/supabase";
 
 type TabelaClientes = Database["public"]["Tables"]["clientes"];
 

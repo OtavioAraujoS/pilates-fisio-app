@@ -1,0 +1,83 @@
+:root {
+  --verde: #0f7a62;
+  --verde-claro: #cfe9df;
+  --fundo: #f4faf8;
+  --texto: #17332c;
+  --texto-suave: #52695f;
+  --fonte-que-evita-zoom-no-iphone: 16px;
+  font-family: system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+#root {
+  max-width: 480px;
+  margin: 0 auto;
+}
+main {
+  padding: 16px 16px 96px;
+}
+h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: #fff;
+  border-bottom: 1px solid var(--verde-claro);
+}
+header h1 {
+  overflow-wrap: anywhere;
+}
+header a,
+header button {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--verde);
+  font-size: 2rem;
+  line-height: 44px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.navegacao-de-mes {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.navegacao-de-mes h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.125rem;
+  text-align: center;
+}
+main .navegacao-de-mes button {
+  width: 52px;
+  padding: 0;
+  background: none;
+  color: var(--verde);
+  font-size: 2rem;
+}

@@ -1,0 +1,22 @@
+.abertura {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.abertura img {
+  margin: 0 auto;
+  border-radius: 24px;
+}
+.abertura h1 {
+  font-size: 1.75rem;
+}
+.abertura p {
+  margin: 0;
+}
+.abertura form {
+  text-align: left;
+}
