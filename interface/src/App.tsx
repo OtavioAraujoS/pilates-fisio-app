@@ -5,6 +5,7 @@ import { observarSessao } from "@/autenticacao/servicoAutenticacao";
 import { TelaLogin } from "@/autenticacao/TelaLogin";
 import { TelaFichaCliente } from "@/clientes/TelaFichaCliente";
 import { TelaListaClientes } from "@/clientes/TelaListaClientes";
+import { TelaEvolucao } from "@/evolucao/TelaEvolucao";
 import { TelaFichaExercicio } from "@/exercicios/TelaFichaExercicio";
 import { TelaListaExercicios } from "@/exercicios/TelaListaExercicios";
 import { TelaFrequencia } from "@/frequencia/TelaFrequencia";
@@ -69,6 +70,7 @@ export function App() {
         path="/clientes/:clienteId/reavaliacoes/:reavaliacaoId"
         element={<TelaFichaReavaliacao />}
       />
+      <Route path="/clientes/:clienteId/evolucao" element={<TelaEvolucao />} />
       <Route path="/exercicios" element={<TelaListaExercicios />} />
       <Route path="/exercicios/novo" element={<TelaFichaExercicio />} />
       <Route path="/exercicios/:id" element={<TelaFichaExercicio />} />

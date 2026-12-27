@@ -1,14 +1,9 @@
-import { useCallback } from "react";
 import { Link, useParams } from "react-router";
-import { buscarCliente } from "@/clientes/repositorioClientes";
 import { formatarData } from "@/compartilhado/datas";
 import { EstruturaDaFicha } from "@/compartilhado/EstruturaDaFicha";
-import { useCarregamento } from "@/compartilhado/useCarregamento";
 import { useVoltar } from "@/compartilhado/useVoltar";
-import {
-  listarReavaliacoes,
-  type Reavaliacao,
-} from "@/reavaliacoes/repositorioReavaliacoes";
+import type { Reavaliacao } from "@/reavaliacoes/repositorioReavaliacoes";
+import { useClienteEFichas } from "@/reavaliacoes/useClienteEFichas";
 
 const descreverNotas = ({ dor_intensidade, melhora_geral }: Reavaliacao) =>
   melhora_geral === null
@@ -19,14 +14,7 @@ export function TelaListaReavaliacoes() {
   const clienteId = useParams().clienteId!;
   const enderecoDasFichas = `/clientes/${clienteId}/reavaliacoes`;
   const voltar = useVoltar();
-  const buscarClienteEFichas = useCallback(async () => {
-    const [cliente, fichas] = await Promise.all([
-      buscarCliente(clienteId),
-      listarReavaliacoes(clienteId),
-    ]);
-    return { cliente, fichas };
-  }, [clienteId]);
-  const { dados, falhou } = useCarregamento(buscarClienteEFichas);
+  const { dados, falhou } = useClienteEFichas(clienteId);
 
   return (
     <EstruturaDaFicha

@@ -10,6 +10,7 @@ import "@/estilos/listas.css";
 import "@/estilos/frequencia.css";
 import "@/estilos/pagamentos.css";
 import "@/estilos/reavaliacoes.css";
+import "@/estilos/evolucao.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -68,6 +68,12 @@ export function TelaFichaCliente() {
             >
               Reavaliações
             </Link>
+            <Link
+              className="botao botao-claro"
+              to={`/clientes/${cliente.id}/evolucao`}
+            >
+              Evolução
+            </Link>
             <button
               type="button"
               className="botao-texto"

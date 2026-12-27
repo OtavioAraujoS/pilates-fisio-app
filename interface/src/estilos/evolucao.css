@@ -1,0 +1,58 @@
+.grafico {
+  --cor-dor: #c2501a;
+  --cor-melhora: #2a6fdb;
+  margin: 0;
+}
+.grafico figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+.grafico figcaption span::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background: var(--cor-da-serie);
+}
+.legenda-dor,
+.serie-dor {
+  --cor-da-serie: var(--cor-dor);
+}
+.legenda-melhora,
+.serie-melhora {
+  --cor-da-serie: var(--cor-melhora);
+}
+.grafico svg {
+  display: block;
+  width: 100%;
+}
+.grafico line {
+  stroke: #d5e0db;
+}
+.grafico text {
+  fill: var(--texto-suave);
+  font-size: 12px;
+}
+.grafico polyline {
+  fill: none;
+  stroke: var(--cor-da-serie);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.grafico circle {
+  fill: var(--cor-da-serie);
+  stroke: var(--fundo);
+  stroke-width: 2;
+}
+.resumo-da-ficha .resumo {
+  margin-top: 8px;
+}
+.resumo-da-ficha .resumo div {
+  display: contents;
+}
