@@ -9,6 +9,7 @@ import { TelaFichaExercicio } from "@/exercicios/TelaFichaExercicio";
 import { TelaListaExercicios } from "@/exercicios/TelaListaExercicios";
 import { TelaFrequencia } from "@/frequencia/TelaFrequencia";
 import { TelaInicio } from "@/inicio/TelaInicio";
+import { TelaPagamentos } from "@/pagamentos/TelaPagamentos";
 import { TelaEditarItem } from "@/treinos/TelaEditarItem";
 import { TelaNovoItem } from "@/treinos/TelaNovoItem";
 import { TelaTreinoDoMes } from "@/treinos/TelaTreinoDoMes";
@@ -49,6 +50,10 @@ export function App() {
       <Route
         path="/clientes/:clienteId/frequencia"
         element={<TelaFrequencia />}
+      />
+      <Route
+        path="/clientes/:clienteId/pagamentos"
+        element={<TelaPagamentos />}
       />
       <Route path="/exercicios" element={<TelaListaExercicios />} />
       <Route path="/exercicios/novo" element={<TelaFichaExercicio />} />

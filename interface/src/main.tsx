@@ -8,6 +8,7 @@ import "@/estilos/botoes.css";
 import "@/estilos/abertura.css";
 import "@/estilos/listas.css";
 import "@/estilos/frequencia.css";
+import "@/estilos/pagamentos.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

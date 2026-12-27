@@ -56,6 +56,12 @@ export function TelaFichaCliente() {
             >
               Frequência
             </Link>
+            <Link
+              className="botao botao-claro"
+              to={`/clientes/${cliente.id}/pagamentos`}
+            >
+              Pagamentos
+            </Link>
             <button
               type="button"
               className="botao-texto"

@@ -1,0 +1,24 @@
+.pagamento {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--verde-claro);
+}
+.pagamento strong {
+  text-align: right;
+}
+.pagamento .botao-texto {
+  width: auto;
+  min-height: 44px;
+  padding: 8px 0;
+}
+.pago {
+  color: var(--verde);
+  font-weight: 600;
+}
+.pendente {
+  color: #8a4b00;
+  font-weight: 600;
+}
